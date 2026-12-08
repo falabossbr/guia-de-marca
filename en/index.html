@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FalaBoss Brand Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: cabeçalho compacto, navegação fixa por seções, uma coluna de leitura com blocos de consulta rápida */
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --ink: #12211f;
+  --muted: #55625f;
+  --line: #d8e2df;
+  --accent: #00838a;
+  --accent-soft: #e2f3f2;
+  --bright: #00e3c1;
+  --good: #1f7a4d; --good-bg: #e6f4ec;
+  --bad: #b23a3a; --bad-bg: #fbeaea;
+  --warn: #8a5a00; --warn-bg: #fdf2dc;
+  --font-display: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Open Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142220; --ink: #e6efed; --muted: #9fb0ac; --line: #26403c;
+    --accent: #2cc5c2; --accent-soft: #163634; --bright: #00e3c1;
+    --good: #6fd19b; --good-bg: #15301f; --bad: #f08c8c; --bad-bg: #3a1c1c; --warn: #f0c26a; --warn-bg: #352a12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142220; --ink: #e6efed; --muted: #9fb0ac; --line: #26403c;
+  --accent: #2cc5c2; --accent-soft: #163634; --bright: #00e3c1;
+  --good: #6fd19b; --good-bg: #15301f; --bad: #f08c8c; --bad-bg: #3a1c1c; --warn: #f0c26a; --warn-bg: #352a12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+header.top { background: #0f2b29; color: #eaf6f4; padding: 40px 20px 32px; }
+header.top .wrap { max-width: 1040px; margin: 0 auto; }
+.eyebrow { font: 700 13px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--bright); }
+header.top h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; margin: 10px 0 12px; }
+header.top p { max-width: 64ch; margin: 0; color: #c4dcd8; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip { font: 600 13px/1 var(--font-display); padding: 7px 11px; border-radius: 999px; background: rgba(0,227,193,.14); color: #bff5ea; }
+
+nav.sec { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.sec .wrap { max-width: 1040px; margin: 0 auto; display: flex; gap: 4px; overflow-x: auto; padding: 8px 12px; scrollbar-width: thin; }
+nav.sec a { flex: none; font: 600 14px/1 var(--font-display); color: var(--muted); text-decoration: none; padding: 9px 12px; border-radius: 8px; }
+nav.sec a.ext { color: var(--accent); margin-left: auto; }
+nav.sec a:hover, nav.sec a.on { background: var(--accent-soft); color: var(--accent); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 80px; }
+section { padding-top: 44px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.num { font: 800 15px/1 var(--font-display); color: var(--accent); }
+section h2 { font-size: 28px; font-weight: 800; }
+.lead { color: var(--muted); max-width: 68ch; margin: 6px 0 20px; }
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+.card p { margin: 0 0 8px; }
+.card p:last-child { margin-bottom: 0; }
+.big { font: 700 clamp(20px, 3vw, 26px)/1.3 var(--font-display); margin: 0; }
+.statement { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; padding: 18px 22px; font-size: 17px; }
+.label { font: 700 12px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: block; }
+
+.attr h3 { color: var(--accent); }
+.ex { border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 15px; }
+.ex b { font: 700 12px/1 var(--font-display); letter-spacing: .05em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.ex.yes { background: var(--good-bg); } .ex.yes b { color: var(--good); }
+.ex.no { background: var(--bad-bg); } .ex.no b { color: var(--bad); }
+
+.quote { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 14px; }
+.quote q { display: block; font-size: 16px; quotes: "“" "”"; }
+.quote .who { font-size: 13px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+button.copy { font: 600 12px/1 var(--font-display); border: 1px solid var(--line); background: var(--surface); color: var(--accent); padding: 7px 10px; border-radius: 6px; cursor: pointer; flex: none; }
+button.copy:hover { background: var(--accent-soft); }
+
+.pillars { counter-reset: p; }
+.pillar { counter-increment: p; }
+.pillar h3::before { content: counter(p) ". "; color: var(--accent); }
+.pillar .use { font-size: 14px; color: var(--muted); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 700 13px/1.2 var(--font-display); color: var(--muted); background: var(--bg); letter-spacing: .03em; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; min-width: 170px; }
+.lvl { display: inline-block; font: 600 12px/1 var(--font-display); padding: 5px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+
+.search { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.search input { flex: 1 1 260px; font: 16px var(--font-body); padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { font: 600 14px/1 var(--font-display); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.terms { display: grid; gap: 8px; }
+.term { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.term .tag { font: 700 12px/1 var(--font-display); padding: 6px 8px; border-radius: 6px; text-align: center; }
+.tag.use { background: var(--good-bg); color: var(--good); }
+.tag.pref { background: var(--accent-soft); color: var(--accent); }
+.tag.avoid { background: var(--warn-bg); color: var(--warn); }
+.tag.never { background: var(--bad-bg); color: var(--bad); }
+.term strong { font-family: var(--font-display); font-size: 16px; }
+.term p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.term em { font-style: normal; color: var(--ink); }
+.empty { color: var(--muted); padding: 10px 2px; }
+
+details.obj { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
+details.obj + details.obj { margin-top: 10px; }
+details.obj summary { cursor: pointer; padding: 16px 0; font: 700 17px/1.3 var(--font-display); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details.obj summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+details.obj[open] summary::after { content: "–"; }
+details.obj .body { padding-bottom: 16px; }
+details.obj .why { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+.check { display: grid; gap: 8px; }
+.check label { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.check label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.progress { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 600 14px var(--font-display); color: var(--muted); }
+.bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.reset { font: 600 13px var(--font-display); background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+.open { border-left: 4px solid var(--warn); }
+.status { font: 700 12px/1 var(--font-display); padding: 5px 8px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+.status.done { background: var(--good-bg); color: var(--good); }
+.status.pending { background: var(--warn-bg); color: var(--warn); }
+footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 48px; color: var(--muted); font-size: 14px; }
+.dl { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font: 700 15px/1 var(--font-display); padding: 13px 18px; border-radius: 10px; border: 0; background: var(--bright); color: #0b2422; cursor: pointer; }
+.dl:hover { filter: brightness(1.05); }
+.dl[hidden] { display: none; }
+.dd { position: relative; }
+.dl .chev { font-size: 12px; transition: transform .15s; }
+.dl[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.dd-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; min-width: 280px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 12px 32px rgba(0,0,0,.25); display: grid; gap: 2px; }
+.dd-menu[hidden], .dd-item[hidden] { display: none; }
+.dd-item { display: flex; flex-direction: column; gap: 3px; text-align: left; width: 100%; padding: 11px 14px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-decoration: none; cursor: pointer; font: inherit; }
+.dd-item strong { font: 700 15px var(--font-display); }
+.dd-item small { font-size: 13px; color: var(--muted); }
+.dd-item:hover, .dd-item:focus-visible { background: var(--accent-soft); }
+.dd-item[disabled] { opacity: .6; cursor: progress; }
+
+.dls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.dls .dl { margin-top: 0; text-decoration: none; }
+.dls { align-items: center; }
+.dl.alt { background: transparent; color: #eaf6f4; box-shadow: inset 0 0 0 1.5px var(--bright); }
+.dl[disabled] { opacity: .6; cursor: progress; }
+.dl small { font: 600 12px/1 var(--font-display); opacity: .75; }
+.dl-note { display: block; margin-top: 8px; font-size: 13px; color: #c4dcd8; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font: 600 14px var(--font-display); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+@media (max-width: 520px) { .term { grid-template-columns: 1fr; gap: 8px; } .term .tag { justify-self: start; } }
+
+/* grades com colunas fixas: sem cartão sobrando sozinho na última linha */
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.g2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .g3, .g4, .g5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 > :last-child:nth-child(odd), .g5 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .g2, .g3, .g4, .g5 { grid-template-columns: 1fr; }
+}
+
+/* cartões de citação: o rodapé (fonte e botão Copiar) fica sempre no fim do quadro */
+.quote { display: flex; flex-direction: column; }
+.quote q { flex: 1 1 auto; }
+.quote .who { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* tabela de tom: complemento do canal na linha de baixo, menor e mais claro */
+.tone td:first-child{white-space:nowrap} .tone td:first-child small.sub{white-space:nowrap}
+td small.sub { display: block; margin-top: 2px; font: 400 13px/1.4 var(--font-body); color: var(--muted); opacity: .85; }
+/* English version: original Portuguese shown under key lines */
+.pt { display: block; margin-top: 6px; font: italic 400 13px/1.45 var(--font-body); color: var(--muted); }
+.top .pt { color: #9fd9cf; }
+.quote q { flex: 0 0 auto; }
+.quote .pt { margin-bottom: 12px; }
+.quote .who { margin-top: auto; }
+.quote q + .who { margin-top: auto; }
+.quote > q { margin-bottom: 12px; }
+.quote > q + .pt { margin-top: -6px; }
+.note-en { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 14px; margin: 0 0 22px; }
+.dl.lang { padding: 13px 14px; font-size: 13px; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="eyebrow">FalaBoss Brazil · Brand guide</span>
+    <h1>How FalaBoss speaks</h1>
+    <p class="big" style="color:#bff5ea;margin-bottom:4px">Got a match for the job? Just chat.</p>
+    <span class="pt" style="margin:0 0 12px">PT (official slogan): “Vaga deu match? Chama no chat.”</span>
+    <p>The quick version of the Brand Communication Framework. Use it before writing an ad, a post, a WhatsApp message, an email or a script.</p>
+    <div class="dls">
+      <div class="dd">
+        <button class="dl" id="ddbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddmenu">Downloads <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="ddmenu" hidden>
+          <a class="dd-item" data-kind="link" href="../framework-falaboss-pme-varejo-v2.pdf" download="FalaBoss - Framework de Comunicação de Marca.pdf" hidden><strong>Communication framework</strong><small>PDF · 18 pages · in Portuguese</small></a>
+          <button class="dd-item" data-kind="btn" data-file="../framework-falaboss-pme-varejo-v2.pdf" data-name="FalaBoss - Framework de Comunicação de Marca.pdf" type="button" hidden><strong>Communication framework</strong><small>PDF · 18 pages · in Portuguese</small></button>
+          <a class="dd-item" data-kind="link" href="../brandbook-falaboss.pdf" download="FalaBoss - Brandbook.pdf" hidden><strong>Brandbook (visual identity)</strong><small>PDF · 10 MB · in Portuguese</small></a>
+          <button class="dd-item" data-kind="btn" data-file="../brandbook-falaboss.pdf" data-name="FalaBoss - Brandbook.pdf" type="button" hidden><strong>Brandbook (visual identity)</strong><small>PDF · 10 MB · in Portuguese</small></button>
+          <a class="dd-item" data-kind="link" href="../universo-de-marca-falaboss.pdf" download="FalaBoss - Universo de Marca.pdf" hidden><strong>Brand universe</strong><small>PDF · 21 pages · in Portuguese</small></a>
+          <button class="dd-item" data-kind="btn" data-file="../universo-de-marca-falaboss.pdf" data-name="FalaBoss - Universo de Marca.pdf" type="button" hidden><strong>Brand universe</strong><small>PDF · 21 pages · in Portuguese</small></button>
+          <a class="dd-item" href="https://falabossbr.github.io/guia-de-marca/materiais-de-design-falaboss.zip" download="FalaBoss - Materiais de Design.zip" target="_blank" rel="noopener"><strong>Design assets</strong><small>ZIP · logos, typeface and brandbook · 18 MB</small></a>
+        </div>
+      </div>
+      <a class="dl alt" href="universo.html">Brand universe →</a>
+      <a class="dl alt lang" href="../" lang="pt-BR" hreflang="pt-BR">PT</a>
+    </div>
+  </div>
+</header>
+
+<nav class="sec" aria-label="Guide sections">
+  <div class="wrap">
+    <a href="#essencia">Essence</a>
+    <a href="#voz">Voice</a>
+    <a href="#mensagens">Messages</a>
+    <a href="#tom">Tone by channel</a>
+    <a href="#palavras">Words</a>
+    <a href="#objecoes">Objections</a>
+    <a href="#falas">Customer quotes</a>
+    <a href="#checklist">Checklist</a>
+  </div>
+</nav>
+
+<main>
+<p class="note-en"><strong>English reference version, for benchmarking.</strong> FalaBoss communicates in Brazilian Portuguese. All copy here is translated; where the exact Portuguese wording matters (slogan, vocabulary rules, customer quotes), the original is shown below in italics.</p>
+
+<section id="essencia">
+  <div class="sec-head"><span class="num">01</span><h2>Essence</h2></div>
+  <p class="lead">Everything FalaBoss communicates comes from here.</p>
+  <div class="statement" style="margin-bottom:14px"><strong>Central theme: speed and simplicity.</strong> Every piece sells this idea. It shows things happening (job posted, top match, chat open) instead of just saying it is fast. If a piece does not feel fast and simple, it does not go out.</div>
+  <div class="grid g2">
+    <div class="card"><span class="label">The thesis</span><p class="big">Hiring starts with a conversation.</p><p style="margin-top:10px">The person hiring posts the job in the app, gets top matches picked for it every day, and reaches out in the chat. FalaBoss recommends; the person hiring always decides.</p></div>
+    <div class="card"><span class="label">Who we talk to</span>
+      <p><strong>Owners and managers of small and medium businesses (SMBs) without HR</strong>: shops, restaurants, clinics, practices, agencies.</p>
+      <p><strong>Retail</strong>: store owners or managers (street, mall, franchise, pharmacy, supermarket, chain). Even in chains, the store manager chooses the candidates, and HR handles paperwork and the contract.</p>
+      <p>Entry-level jobs filled urgently: customer service, sales, cashier, kitchen, stockroom, admin, internships.</p></div>
+  </div>
+  <div class="statement" style="margin-top:14px">For people hiring without HR nearby, FalaBoss is the job app that puts the decision-maker in a conversation with the candidate within minutes, with daily top matches picked for each job by the same system as China’s largest job app. Posting a job and chatting are free of charge.</div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><span class="label">Archetype</span><h3>The peer who has been there</h3><p>Has run an operation and hired with the store full of customers. Talks as an equal, far from the consultant or salesperson tone.</p></div>
+    <div class="card"><span class="label">Proof of scale</span><h3>BOSS Zhipin, in China</h3><p>More than 70 million monthly active users. Used as a fact: no Chinese characters, no red and gold, no exoticism. Other group businesses are not mentioned.</p></div>
+    <div class="card"><span class="label">Antagonist</span><h3>The old process</h3><p>Forms, cold résumés, job ads that bring no one. Never people: not HR, not the candidate, not a competitor in paid media.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><span class="label">Stance · challenger</span><h3>The new confronting the old way of hiring</h3><p>We are the market’s disruptors. The traditional way is slow, bureaucratic and full of steps that lead nowhere, and we can be provocative, break category rules and show no deference to the status quo.</p><p style="margin-top:10px">Within two limits: we attack the old process, never people, and never a named competitor. The provocation comes with substance (how it works, a sourced number, a customer quote), and speed always refers to the conversation, never to a hiring deadline.</p></div>
+    <div class="card attr"><span class="label">In practice</span>
+      <div class="ex yes"><b>On voice</b>“Résumés sitting in your inbox are a thing of the past. Post the job and start chatting today.”</div>
+      <div class="ex yes"><b>On voice</b>“A ten-step form? Here it’s job, match and conversation.”</div>
+      <div class="ex no"><b>Off voice</b>“Unlike [competitor], here you hire in 24 hours.”</div>
+      <div class="ex no"><b>Off voice</b>“HR teams still using résumés are stuck in the past.”</div></div>
+  </div>
+</section>
+
+<section id="voz">
+  <div class="sec-head"><span class="num">02</span><h2>Voice in 7 attributes</h2></div>
+  <p class="lead">The voice is always the same. Use the examples as a yardstick in any copy review.</p>
+  <div class="grid g2">
+    <div class="card attr"><h3>Owner to owner</h3><p>Peer to peer with people hiring for their own business or store. No startup, tech or HR jargon.</p>
+      <div class="ex yes"><b>On voice</b>“Cashier job open and the team covering days off? Post it in the app and start talking today to whoever matched.”</div>
+      <div class="ex no"><b>Off voice</b>“Dear manager, we are pleased to introduce our innovative talent acquisition platform.”</div></div>
+    <div class="card attr"><h3>Direct, no detours</h3><p>The first line is worth more than the next ten. Short sentences, one call to action.</p>
+      <div class="ex yes"><b>On voice</b>“Post the job. Start the chat. Book the interview.”</div>
+      <div class="ex no"><b>Off voice</b>“I hereby wish to present a transformative journey…”</div></div>
+    <div class="card attr"><h3>Confident through substance</h3><p>Numbers, how it works, customer quotes and big retail brands already hiring through FalaBoss (brand names only with permission). External numbers always sourced. Speed refers to the conversation, never to a hiring deadline.</p>
+      <div class="ex yes"><b>On voice</b>“China’s largest job app, now in Brazil. You post the job, and top matches picked for it arrive every day.”</div>
+      <div class="ex no"><b>Off voice</b>“We are the biggest recruitment revolution in Brazil.”</div></div>
+    <div class="card attr"><h3>Human and relational</h3><p>Hiring is the start of a relationship. We ask, we listen, and we show real people. The antagonist is the process, never people.</p>
+      <div class="ex yes"><b>On voice</b>“You opened a front-desk job, got résumés from people who didn’t even want it, and nobody showed up for the interview. We know that story, and our team helps you from posting the job to the first conversation.”</div>
+      <div class="ex no"><b>Off voice</b>“Our human capital specialists are at your disposal…”</div></div>
+    <div class="card attr"><h3>Pragmatic and agile</h3><p>A concrete benefit, now. The mechanics show up in the headline: job, top match, chat.</p>
+      <div class="ex yes"><b>On voice</b>“Post the job in the app in minutes. Top matches picked for it arrive every day. Free of charge.”</div>
+      <div class="ex no"><b>Off voice</b>“Join the digital transformation of HR…”</div></div>
+    <div class="card attr"><h3>Local, with global backing</h3><p>The Portuguese of people who run a business: company tax ID (CNPJ), neighborhood, subway, mall store. Balances formality and ease. China appears as a fact, when it helps.</p>
+      <div class="ex yes"><b>On voice</b>“From China’s largest job app, now for people hiring in Brazil.”</div>
+      <div class="ex no"><b>Off voice</b>“Bringing the future of recruitment straight from the biggest Chinese talent platform.”</div></div>
+    <div class="card attr"><h3>Verified and anti-fraud</h3><p>A serious platform, real people on both sides. No absolute promises, nothing that smells like a scheme.</p>
+      <div class="ex yes"><b>On voice</b>“Every company on FalaBoss signs up with a CNPJ and goes through verification. There’s a real person on the other side of the chat.”</div>
+      <div class="ex no"><b>Off voice</b>“We guarantee your hire in 7 days or your money back.”</div></div>
+    <div class="card"><span class="label">The voice as a person</span><h3>Marina, 41</h3><p>She managed stores for a retail chain in São Paulo’s East Zone and is now a partner in a restaurant and a mall store. She has paid for ads that brought no one, read résumés on her phone between customers and, in the daily rush, made an entire hire from the back seat of an Uber. She talks about time, about people who show up and about the job that got filled.</p></div>
+  </div>
+</section>
+
+<section id="mensagens">
+  <div class="sec-head"><span class="num">03</span><h2>Messages</h2></div>
+  <p class="lead">The value proposition, the five pillars and the message for each audience.</p>
+  <div class="quote"><span class="label">Value proposition</span><q>Hiring for your store, restaurant or business starts with a conversation. Post the job in the app, get top matches picked for it every day and reach out directly in the chat. Free of charge.</q><div class="who"><span>Use as the base for any piece</span><button class="copy" type="button">Copy</button></div></div>
+
+  <h3 style="margin-top:24px">Five pillars</h3>
+  <div class="grid g2 pillars">
+    <div class="card pillar"><h3>Direct conversation with the decision-maker</h3><p>Either side can send the first message: the candidate writes about the job, and the person hiring can reach out directly to a top match.</p><p class="use">“Job open? Chat with the people who fit it.”</p></div>
+    <div class="card pillar"><h3>Built for people hiring in the middle of operations</h3><p>In an SMB, the owner hires. In a chain store, the manager chooses and HR comes in afterwards. All on the phone.</p><p class="use">“You hire between one customer and the next. You make the call.”</p></div>
+    <div class="card pillar"><h3>Top match, with a reason</h3><p>Every day, top matches arrive based on what the company wrote in the job post, and the list gets better with every conversation. Never “AI”, never “filter”.</p><p class="use">“FalaBoss recommends. You decide who to talk to.”</p></div>
+    <div class="card pillar"><h3>Real people on both sides</h3><p>Every company signs up with a CNPJ and goes through verification. This answers the fear of scams and bot profiles.</p><p class="use">“Verified companies and real people on both sides of the chat.”</p></div>
+    <div class="card pillar"><h3>The person beyond the résumé</h3><p>In the chat you can see interest, attitude and communication style before the interview.</p></div>
+  </div>
+
+  <h3 style="margin-top:24px">By audience</h3>
+  <div class="grid g2">
+    <div class="quote"><span class="label">SMB owners and managers</span><q>Need someone yesterday? Open FalaBoss on your phone, describe the job in a few lines and get top matches picked for it every day. The conversation with the candidate starts in the chat, free of charge and with no credit card. Who joins the team is still your decision.</q><div class="who"><span>Goal: download the app and post the first job</span><button class="copy" type="button">Copy</button></div></div>
+    <div class="quote"><span class="label">Retail store managers</span><q>Sales or cashier job open and the store is busy? Post it in the app in minutes and get top matches picked for the job every day. You chat with the people who fit your store, book the interview between customers and choose who joins the team. Paperwork stays with HR, as always. Free of charge.</q><div class="who"><span>Draft, no customer quote yet</span><button class="copy" type="button">Copy</button></div></div>
+    <div class="quote"><span class="label">Candidates</span><q>On FalaBoss you talk directly to the person hiring: the owner or the manager behind the job. Send a message in the chat, show who you are beyond your résumé and follow the conversation in the app. Every company signs up with a CNPJ and goes through verification.</q><div class="who"><span>Never promise a reply or a job</span><button class="copy" type="button">Copy</button></div></div>
+    <div class="quote"><span class="label">Market and press</span><q>FalaBoss is the Brazilian operation of the BOSS Zhipin group (NASDAQ: BZ), China’s largest job app, with more than 70 million monthly active users. It starts in São Paulo, with small and medium businesses and retail, which hire urgently for customer service, sales, kitchen and stockroom jobs.</q><div class="who"><span>Short boilerplate</span><button class="copy" type="button">Copy</button></div></div>
+  </div>
+</section>
+
+<section id="tom">
+  <div class="sec-head"><span class="num">04</span><h2>Tone by channel</h2></div>
+  <p class="lead">The voice is constant. The tone shifts in formality and energy.</p>
+  <div class="table-wrap"><table class="tone">
+    <thead><tr><th>Channel</th><th>Formality</th><th>Energy</th><th>Key principle</th></tr></thead>
+    <tbody>
+      <tr><td>App install ads<small class="sub">Meta, Google, Apple</small></td><td><span class="lvl">Medium-low</span></td><td><span class="lvl">High</span></td><td>One-line hook with the open-job scene, the mechanics and a call to download the app</td></tr>
+      <tr><td>Candidate ads</td><td><span class="lvl">Medium</span></td><td><span class="lvl">Medium-high</span></td><td>Concrete, talks directly to the person hiring, no promise of a reply or a job</td></tr>
+      <tr><td>App stores<small class="sub">App Store and Google Play</small></td><td><span class="lvl">Medium</span></td><td><span class="lvl">High</span></td><td>Today’s main landing page. Name, subtitle and images show who is hiring and how fast the conversation is</td></tr>
+      <tr><td>In-person outreach<small class="sub">Stores and malls</small></td><td><span class="lvl">Low</span></td><td><span class="lvl">High</span></td><td>Opens with “Are you hiring in the next 30 days?” and posts the job together, on the spot</td></tr>
+      <tr><td>Outbound<small class="sub">WhatsApp · Lead Machine</small></td><td><span class="lvl">Medium-low</span></td><td><span class="lvl">Medium</span></td><td>Short, owner to owner, one question at the end</td></tr>
+      <tr><td>Email, push and nurture</td><td><span class="lvl">Medium</span></td><td><span class="lvl">Medium</span></td><td>Job title, top match with a reason, a single button</td></tr>
+      <tr><td>Organic posts<small class="sub">Instagram and LinkedIn</small></td><td><span class="lvl">Low</span></td><td><span class="lvl">High</span></td><td>Real store or restaurant scene, customer quote, humor</td></tr>
+      <tr><td>1:1 support<small class="sub">CS and Growth Partners</small></td><td><span class="lvl">Low</span></td><td><span class="lvl">Warm</span></td><td>“I’ll answer you right now”, posts the job together with the customer</td></tr>
+      <tr><td>Pitch and press release</td><td><span class="lvl">High</span></td><td><span class="lvl">Medium</span></td><td>Data, mechanics, ambition, BOSS Zhipin in the boilerplate</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="palavras">
+  <div class="sec-head"><span class="num">05</span><h2>Words</h2></div>
+  <p class="lead">Search a term before using it. Each rule refers to the Portuguese word, shown first, with its English meaning. “A FalaBoss” is always feminine in Portuguese.</p>
+  <div class="search">
+    <label for="q" class="label" style="position:absolute;left:-9999px">Search term</label>
+    <input id="q" type="search" placeholder="Search a term, e.g. free, talent, AI" autocomplete="off">
+    <div class="filters" role="group" aria-label="Filter by type">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="use" aria-pressed="false">Use</button>
+      <button type="button" data-f="avoid" aria-pressed="false">Avoid</button>
+      <button type="button" data-f="never" aria-pressed="false">Never</button>
+    </div>
+  </div>
+  <div class="terms" id="terms"></div>
+  <p class="empty" id="noterm" hidden>No term found. If in doubt, ask the Marketing team.</p>
+</section>
+
+<section id="objecoes">
+  <div class="sec-head"><span class="num">06</span><h2>Objections and answers</h2></div>
+  <p class="lead">A base for copy, FAQs and anyone talking to customers 1:1.</p>
+  <details class="obj" open><summary>“Is this just another job site?”</summary><div class="body"><p>“It’s easy, fast and on your phone: you post the job in minutes and it doesn’t sit there waiting for résumés. Top matches picked for it arrive every day, and you talk to them directly in the chat. It’s the same model BOSS Zhipin uses with 70 million monthly active users in China.”</p><p class="why">Why it works: it changes the category, shows the mechanics and proves it with data.</p></div></details>
+  <details class="obj"><summary>“Free of charge? What’s the catch?”</summary><div class="body"><p>“Posting the job and chatting with candidates is free and needs no credit card. FalaBoss is the Brazilian operation of the BOSS Zhipin group, which is listed on the stock exchange.”</p><p class="why">Why it works: it answers the fear of scams with a verifiable fact and takes the credit card out of the conversation.</p></div></details>
+  <details class="obj"><summary>“You’re new in Brazil, why should I trust you?”</summary><div class="body"><p>“The Brazilian operation is new, that’s true. The group is BOSS Zhipin’s, China’s largest job app, listed on the stock exchange since 2021. Every company signs up with a CNPJ and goes through verification, and you get direct support from our team.”</p><p class="why">Why it works: it admits the truth, anchors on global authority and offers human support right away.</p></div></details>
+  <details class="obj"><summary>“Here, the chain’s HR does the hiring.” (retail)</summary><div class="body"><p>“You’re the one who chooses who joins the store. FalaBoss takes care of that part: you post the job, get the top matches and talk to candidates in the chat. Once you choose, paperwork and the contract stay with HR, the way it works today.”</p><p class="why">Why it works: it puts the manager in the decision seat and shows that FalaBoss doesn’t touch the HR process.</p></div></details>
+</section>
+
+<section id="falas">
+  <div class="sec-head"><span class="num">07</span><h2>Customer quotes</h2></div>
+  <p class="lead">Said in interviews with SMB owners and candidates, without identifying the companies. In ads, only as testimonials, with name and permission. Never turned into a promise.</p>
+  <div class="grid g2">
+    <div class="quote"><q>I don’t have HR here. I am HR.</q><span class="pt">“Eu não tenho RH aqui. Eu sou RH.”</span><div class="who"><span>Insurance brokerage owner · hiring is an extra task</span></div></div>
+    <div class="quote"><q>Some jobs stayed open for a year.</q><span class="pt">“Tinha vagas que tava um ano aberto.”</span><div class="who"><span>Franchise manager · a vacancy that stalls operations</span></div></div>
+    <div class="quote"><q>We got a huge number of candidates who weren’t interested in the job.</q><span class="pt">“A gente recebia um volume muito grande de candidatos que não tinham interesse na vaga.”</span><div class="who"><span>Accounting firm · résumés from people who don’t want the job</span></div></div>
+    <div class="quote"><q>I thought nothing would come of it, I was suspicious.</q><span class="pt">“Achei que não ia aparecer nada, fiquei com o pé atrás.”</span><div class="who"><span>Equipment manufacturer · distrust before trying</span></div></div>
+    <div class="quote"><q>I reached people who weren’t my son’s, my friend’s or my relative’s acquaintance.</q><span class="pt">“Tive acesso a outras pessoas que não eram o conhecido do filho, do amigo, do parente.”</span><div class="who"><span>Fashion e-commerce owner · beyond referrals</span></div></div>
+    <div class="quote"><q>It’s much easier to have direct contact with the candidate.</q><span class="pt">“É bem mais fácil ter contato direto com o candidato.”</span><div class="who"><span>Clinic recruiter · direct conversation</span></div></div>
+    <div class="quote"><q>The companies and the candidates are real.</q><span class="pt">“As empresas e os candidatos são de verdade.”</span><div class="who"><span>Equipment manufacturer · real people</span></div></div>
+    <div class="quote"><q>Zero cost and a wonderful return.</q><span class="pt">“Custo zero e um retorno maravilhoso.”</span><div class="who"><span>Clinic recruiter · free of charge</span></div></div>
+    <div class="quote"><q>In half an hour I had an interview booked.</q><span class="pt">“Em meia hora eu tava com uma entrevista marcada.”</span><div class="who"><span>Candidate, student · a reply from the decision-maker</span></div></div>
+    <div class="quote"><q>You talk directly to the company owner, not a robot.</q><span class="pt">“Você conversa diretamente com o dono da empresa, não um robô.”</span><div class="who"><span>Candidate, marketing · direct conversation</span></div></div>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="sec-head"><span class="num">08</span><h2>Checklist before publishing</h2></div>
+  <p class="lead">Tick each item when reviewing a piece. Your ticks stay in your browser only.</p>
+  <div class="progress"><span id="pc">0 of 12</span><div class="bar"><span id="pb"></span></div><button class="reset" type="button" id="reset">Clear</button></div>
+  <div class="check" id="check">
+    <label><input type="checkbox"> The piece conveys speed and simplicity: it shows something happening, not just says it is fast.</label>
+    <label><input type="checkbox"> The first line is about the open job or the hiring pain, not about FalaBoss.</label>
+    <label><input type="checkbox"> The mechanics show: job, top match with a reason, chat.</label>
+    <label><input type="checkbox"> It talks to an SMB owner, a store manager or a candidate. No founders or startups.</label>
+    <label><input type="checkbox"> No promise of deadlines or results. Speed only for the conversation (“in minutes”, “chat right away”).</label>
+    <label><input type="checkbox"> “Free of charge” (sem custos) and “no credit card”, never “free” (de graça, grátis).</label>
+    <label><input type="checkbox"> No “AI”, “talent”, “filter”, or HR and startup jargon.</label>
+    <label><input type="checkbox"> No “it’s not X, it’s Y” structure and no lists of negatives.</label>
+    <label><input type="checkbox"> No competitor named in paid media. The antagonist is the process.</label>
+    <label><input type="checkbox"> Every external number is sourced. China appears as a fact, without exoticism.</label>
+    <label><input type="checkbox"> At most one emoji in organic posts and none in paid ads.</label>
+    <label><input type="checkbox"> A single call to action: download the app (OneLink), never falaboss.com.</label>
+  </div>
+</section>
+
+
+</main>
+<footer><a href="universo.html">Go to the brand universe →</a> · Summary of the Brand Communication Framework (SMBs and Retail), v2. The full files are under Downloads, at the top of the page (in Portuguese); when in doubt, the full framework prevails. Questions and suggestions: <a href="mailto:fellipe.signorini@falaboss.com">fellipe.signorini@falaboss.com</a> / <a href="mailto:dimas.ribeiro@falaboss.com">dimas.ribeiro@falaboss.com</a>.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TERMS = [
+  ["use","FalaBoss","Name of the operation and the app, always feminine in Portuguese (“a FalaBoss”).","“Open FalaBoss and start the chat.”"],
+  ["use","dono / gerente de loja / quem contrata (owner / store manager / the person hiring)","The core audience. The store manager chooses the candidates even when the contract goes through the chain’s HR.","“Built for people hiring in the middle of operations.”"],
+  ["use","top match","A candidate recommended for the job, always with the reason: what the company wrote.","“Top matches picked for your job arrive every day.”"],
+  ["use","chat direto (direct chat)","The product’s core mechanic.","“Direct chat with the candidate.”"],
+  ["use","sem custos (free of charge)","Instead of “de graça” (free). Add “sem cartão de crédito” (no credit card) when it fits.","“Post the job free of charge.”"],
+  ["use","maior app de vagas da China (China’s largest job app)","Proof of scale, stated as a fact.","“From China’s largest job app.”"],
+  ["use","BOSS Zhipin (NASDAQ: BZ)","Institutional anchor.","“FalaBoss is the Brazilian operation of the BOSS Zhipin group.”"],
+  ["use","Boss Circle","Early-access program for companies referred by partners. Speaks of belonging, never of price.","“Boss Circle: hiring with a team by your side.”"],
+  ["use","vaga, conversa, pelo celular (job, conversation, on your phone)","Words that make clear what it is and how it works.","“The conversation starts in the chat.”"],
+  ["use","a pessoa / o candidato (the person / the candidate)","Humanizes and avoids abstraction.","“The person you want to hire opens a chat with you.”"],
+  ["use","contratar (to hire)","The decision-maker’s verb. For the action, never as a promise.","“Hire through the chat.”"],
+  ["avoid","de graça / grátis (free)","Sounds like a scam. Use “sem custos” (free of charge).",""],
+  ["avoid","talento / talentos (talent)","Banned. Use “candidato” (candidate) or “a pessoa” (the person).",""],
+  ["avoid","founder / startup / equity / runway","The audience is business owners and store managers. Also applies to Boss Circle and partners.",""],
+  ["avoid","revolucionário / disruptivo (revolutionary / disruptive)","Hype. Show the mechanics. The challenger stance comes from substance, not from these adjectives.",""],
+  ["avoid","transformação digital / ecossistema de talentos (digital transformation / talent ecosystem)","Abstract. Name the concrete problem.",""],
+  ["avoid","talent acquisition / ATS / MQL","Internal or HR jargon. Describe the thing.",""],
+  ["avoid","Prezado(a) / Venho por meio desta (Dear Sir or Madam / I hereby)","Too formal. Use “Oi, [Name]” (Hi, [Name]).",""],
+  ["avoid","estamos animados em anunciar / empoderar (we’re excited to announce / empower)","Worn-out formula. Use “abrimos” (we opened), “acabamos de lançar” (we just launched).",""],
+  ["avoid","plataforma de talentos / solução completa (talent platform / complete solution)","Abstracts the product. Use “app de vagas” (job app).",""],
+  ["never","IA / inteligência artificial (AI / artificial intelligence)","Brand rule. Exception: the AI help for writing the job post.",""],
+  ["never","contratação na hora / garantida / sem ghosting (instant / guaranteed hire / no ghosting)","Promise of results. Use “conversa na hora” (chat right away) and “em minutos” (in minutes), with no number.",""],
+  ["never","“não é X, é Y” (“it’s not X, it’s Y”) and lists of negatives","Say what FalaBoss does.",""],
+  ["never","vagas exclusivas sem prova (exclusive jobs, without proof)","Sounds like a scheme.",""],
+  ["never","ganhe dinheiro recrutando (make money recruiting)","Pyramid-scheme language.",""],
+  ["never","concorrente nomeado em ad pago (named competitor in paid ads)","Legal risk. Comparison only in 1:1 sales and organic content.",""],
+];
+const LBL = {use:"Use", avoid:"Avoid", never:"Never"};
+const box = document.getElementById("terms"), q = document.getElementById("q"), none = document.getElementById("noterm");
+let filt = "all";
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+function render() {
+  const t = norm(q.value.trim());
+  const rows = TERMS.filter(([k, w, d, e]) => (filt === "all" || filt === k) && (!t || norm(w + " " + d + " " + e).includes(t)));
+  box.innerHTML = rows.map(([k, w, d, e]) => `<div class="term"><span class="tag ${k}">${LBL[k]}</span><div><strong>${w}</strong><p>${d}${e ? ` <em>${e}</em>` : ""}</p></div></div>`).join("");
+  none.hidden = rows.length > 0;
+}
+q.addEventListener("input", render);
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filt = b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+render();
+
+const toast = document.getElementById("toast");
+function say(m) { toast.textContent = m; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1600); }
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", async () => {
+  const text = b.closest(".quote").querySelector("q").textContent;
+  try { await navigator.clipboard.writeText(text); say("Text copied"); }
+  catch (e) { say("Couldn’t copy. Select the text and copy it."); }
+}));
+
+const boxes = [...document.querySelectorAll("#check input")];
+const KEY = "falaboss-checklist-en";
+function upd() {
+  const n = boxes.filter(b => b.checked).length;
+  document.getElementById("pc").textContent = `${n} of ${boxes.length}`;
+  document.getElementById("pb").style.width = (100 * n / boxes.length) + "%";
+  try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {}
+}
+try { const s = JSON.parse(localStorage.getItem(KEY) || "[]"); boxes.forEach((b, i) => b.checked = !!s[i]); } catch (e) {}
+boxes.forEach(b => b.addEventListener("change", upd));
+document.getElementById("reset").addEventListener("click", () => { boxes.forEach(b => b.checked = false); upd(); });
+upd();
+
+const dlLinks = [...document.querySelectorAll('.dd-menu [data-kind="link"]')];
+const btns = [...document.querySelectorAll('.dd-menu [data-kind="btn"]')];
+const ddbtn = document.getElementById("ddbtn"), ddmenu = document.getElementById("ddmenu");
+function setMenu(open) { ddmenu.hidden = !open; ddbtn.setAttribute("aria-expanded", open); if (open) { const f = ddmenu.querySelector(".dd-item:not([hidden])"); if (f) f.focus(); } }
+ddbtn.addEventListener("click", e => { e.stopPropagation(); setMenu(ddmenu.hidden); });
+document.addEventListener("click", e => { if (!ddmenu.hidden && !ddmenu.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ddmenu.hidden) { setMenu(false); ddbtn.focus(); } });
+dlLinks.forEach(a => a.addEventListener("click", () => setTimeout(() => setMenu(false), 0)));
+const showLinks = () => { btns.forEach(b => b.hidden = true); dlLinks.forEach(a => a.hidden = false); };
+(async () => {
+  if (!window.claude || !window.claude.use) { showLinks(); return; }
+  let downloads = null;
+  try { downloads = await window.claude.use("downloads"); } catch (e) {}
+  if (!downloads) { showLinks(); return; }
+  btns.forEach(dl => {
+    dl.hidden = false;
+    dl.addEventListener("click", async () => {
+      dl.disabled = true; setMenu(false);
+      try {
+        const res = await fetch(dl.dataset.file);
+        if (!res.ok) throw { code: "fetch" };
+        await downloads.save({ filename: dl.dataset.name, data: await res.blob() });
+        say("Download started");
+      } catch (e) {
+        const c = e && e.code;
+        if (c === "declined") say("Download cancelled");
+        else if (c === "rate_limited") say("A download is already open. Try again in a moment.");
+        else if (c === "host_unavailable") { say("This app can’t save files. Open the page in a browser."); showLinks(); }
+        else say("Couldn’t download right now. Try again.");
+      } finally { dl.disabled = false; }
+    });
+  });
+})();
+
+const links = [...document.querySelectorAll("nav.sec a:not(.ext)")];
+const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+function spy() {
+  let cur = 0;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 120) cur = i; });
+  links.forEach((a, i) => a.classList.toggle("on", i === cur));
+}
+addEventListener("scroll", spy, { passive: true }); spy();
+</script>
+</body>
+</html>
